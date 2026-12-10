@@ -24,6 +24,30 @@
           "value": "这条猜想比较两类秩为 $n$ 的局面数。一类删去末字后成为败局，另一类本身是败局。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank zero is allowed as a terminal position, and cuts to rank zero are excluded. A last-letter cut at rank at least two has no suffix comparisons. The target includes rank twelve.",
+        "correspondence": {
+          "conclusion": "The target compares the rank-n kernel count with n times the rank-(n − 1) kernel count, with the latter strictly larger.",
+          "correspondence": "The word and digit shifts give matching finite sets. The moves correspond under the same shift, and induction on rank identifies the kernel subtypes.",
+          "definitions": "Section 6, page 16 gives the finite word positions and legal cuts. Section 1.1, page 2 characterizes kernel positions as losing under normal play.",
+          "hypotheses": "All target ranks satisfy n ≥ 12. The game permits precisely positive proper prefix cuts whose first removed digit is smaller than every later digit.",
+          "reviewer": "site-review-KrKJ4dncbtoPxPTdc-pK4FOAqzpxoc2JK0Hk4n5fNAw",
+          "scope": "The formal claim covers the complete game inequality from Conjecture 6.10. The rank-11 reversal and least-cutoff claim belong to the later written proof.",
+          "source_statement": "Hetyei §6, Conjecture 6.10 on page 19 asks for n times the rank-(n − 1) kernel count to exceed the rank-n kernel count for all n ≥ 12."
+        },
+        "dependencies": "Target imports Mathlib. The kernel predicate recurses on strictly smaller ranks. The source’s coefficient identities and later analysis are recorded as mathematical context.",
+        "domains": "Ranks are naturals, and the source’s integers at least twelve form the same range. Fin n and the dependent Fin digit values represent the exact paper words.",
+        "evidence": {
+          "audit_sha256": "df4e8f2baef1e02070477b419d3ef524d661cb765bf7da29929a14f6b70cb64b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fee3011f85b38da5d86b204a999afad650a067a34e9afe24673b0f3a44f6127d"
+        },
+        "nonvacuity": "Every rank has the word whose paper digits are all 1, and each rank at least two admits the last-letter cut. Rank twelve satisfies the target premise.",
+        "preparer": "site-publication-1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
+        "reviewer": "site-review-KrKJ4dncbtoPxPTdc-pK4FOAqzpxoc2JK0Hk4n5fNAw",
+        "source_sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf",
+        "target_digest": "2094f05826a63dc1d1bd982684743b69cae9e979bbf8d8fd4045b44533c30695"
+      },
       "source": {
         "authors": [
           "Gábor Hetyei"
@@ -34,7 +58,7 @@
         "revision": "1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
         "sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2094f05826a63dc1d1bd982684743b69cae9e979bbf8d8fd4045b44533c30695"
     }
   }
