@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084918-CE61-HetyeiFlatBernoulliConjecture610",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\kappa_n$ count the kernel positions of rank $n$ in the flat Bernoulli game, where a kernel position is losing for the player to move. Prove that every integer $n\\ge 12$ satisfies\n$$\nn\\kappa_{n-1}>\\kappa_n.\n$$",
+          "title": "Hetyei’s Conjecture 6.10 on the Flat Bernoulli Game",
+          "value": "The comparison asks whether more rank-$n$ words can reach a losing position by deleting their last letter than are losing at rank $n$."
+        },
+        "zh": {
+          "statement": "设 $\\kappa_n$ 为平坦伯努利游戏中秩为 $n$ 的核局面数。核局面是轮到行动的一方必败的局面。证明对每个整数 $n\\ge 12$ 都有\n$$\nn\\kappa_{n-1}>\\kappa_n.\n$$",
+          "title": "Hetyei 关于平坦伯努利游戏的猜想 6.10",
+          "value": "这条猜想比较两类秩为 $n$ 的局面数。一类删去末字后成为败局，另一类本身是败局。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gábor Hetyei"
+        ],
+        "locator": "arXiv:0912.0573v1, §6, Conjecture 6.10, printed and PDF p. 19. Game rules on p. 16 and kernel-position counts in Theorem 6.2, p. 16.",
+        "path": "README.md",
+        "prior_credit": "Gábor Hetyei stated Conjecture 6.10. TrureTuring issue #37427 records a written proof of the inequality at every rank from 12 and the strict reverse inequality at rank 11.",
+        "revision": "1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
+        "sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf"
+      },
+      "state": "preparing",
+      "target_digest": "2094f05826a63dc1d1bd982684743b69cae9e979bbf8d8fd4045b44533c30695"
+    }
+  }
 }
