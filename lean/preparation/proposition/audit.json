@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 yields the empty word. At rank one the sole digit is 1, represented by the sole value of Fin 1.",
+      "clause": "ranked-words",
+      "conclusion": "The index and digit shifts give a bijection between the Lean function type and the paper words at each rank.",
+      "definitions": "Lean index i.val is paper index i.val + 1. A stored value v represents paper digit v + 1, so Fin (i.val + 1) gives exactly the required digits.",
+      "dependencies": "This correspondence uses dependent functions and finite natural index types supplied by the imported Lean environment.",
+      "hypotheses": "The digit bound applies at every position independently, and the natural rank permits the empty word.",
+      "nonvacuity": "Taking stored digit zero at each index gives a word at every rank, including the empty function at rank zero.",
+      "quantifiers": "A word is specified at each natural rank n and has one value for every paper index from 1 through n.",
+      "scope_and_credit": "The word domain is the one in the opening paragraph of Hetyei §6 on printed and PDF page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ranks zero and one there are no positive proper prefixes. Cutting to length zero is forbidden at every positive rank.",
+      "clause": "positive-proper-prefix",
+      "conclusion": "Every admissible prefix length is represented once and the recursive call is at that smaller rank.",
+      "definitions": "The value m.val is the retained length. The recursive argument keeps the same digits at all indices strictly below that length.",
+      "dependencies": "The rank decreases by the Fin proof m.isLt. The embedding into Fin n preserves the numeral and the original digit type.",
+      "hypotheses": "The Fin bound gives m.val < n and the positivity premise gives 1 ≤ m.val, exactly the permitted cut lengths.",
+      "nonvacuity": "For any n ≥ 2 the length n − 1 is positive and strictly smaller than n, and its suffix comparison is vacuous.",
+      "quantifiers": "The recursion tests every candidate prefix length m at each rank n through the universally quantified Fin n index.",
+      "scope_and_credit": "The retained length and the exclusion of a cut to the empty word follow from the move rule in Hetyei §6, page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate cut at m = n − 1 compares against an empty set of later indices and is legal whenever n ≥ 2.",
+      "clause": "strict-suffix-comparison",
+      "conclusion": "The strict order on the stored values is equivalent to the paper strict order because both digits are translated by one.",
+      "definitions": "The first deleted digit is u m, at paper position m.val + 1. The comparison digit is u j at paper position j.val + 1.",
+      "dependencies": "The index and digit conversions preserve order on natural numbers. The clause requires no counting or analytic identity.",
+      "hypotheses": "After shifting both indices by one, the premise and the Fin bound impose precisely the paper range m + 1 < j ≤ n.",
+      "nonvacuity": "Whenever a later index exists, equal digits block the move. A last-letter cut realizes a legal move at each n ≥ 2.",
+      "quantifiers": "The quantified test ranges over every index j in Fin n whose value is strictly greater than m.val.",
+      "scope_and_credit": "This is the legal-move test in Hetyei §6, page 16. The positive retained-length condition comes from the preceding clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no legal cut all implications are true, so a terminal word is losing, including the words of ranks zero and one.",
+      "clause": "normal-play-kernel",
+      "conclusion": "Induction on rank identifies a losing position with one having no losing legal successor, the normal-play kernel condition.",
+      "definitions": "The recursive negation expresses that each legal successor is a winning position for its next player.",
+      "dependencies": "The recurrence is well founded via termination_by n and m.isLt. Kernel membership is determined by the legal moves alone.",
+      "hypotheses": "Only positive proper cuts satisfying the strict suffix test activate the recursive obligation. The move graph strictly decreases rank.",
+      "nonvacuity": "The empty word and the unique rank-one word are terminal and witness the kernel predicate at their respective ranks.",
+      "quantifiers": "At each rank n and each word u, the predicate tests all legal moves from u to its smaller prefixes.",
+      "scope_and_credit": "The normal-play and Grundy-zero kernel conventions come from Hetyei §1.1, page 2, and apply to the flat rules of §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ranks zero and one each have one terminal word. The positive-rank move rule excludes a cut to the rank-zero word.",
+      "clause": "rankwise-kernel-count",
+      "conclusion": "The correspondence of words and kernel membership transports this finite cardinality to the paper count at the same rank n.",
+      "definitions": "The subtype carries a word together with its normal-play kernel property. Nat.card counts the distinct words satisfying it.",
+      "dependencies": "Nat.card uses only the finite word domain and the recursive kernel predicate. No generating-function formula is assumed.",
+      "hypotheses": "The dependent word type is a finite product of finite digit choices, so its kernel subtype is finite at every fixed rank.",
+      "nonvacuity": "A finite cardinality of zero is meaningful when no words lose. The ambient word type has an element at every rank.",
+      "quantifiers": "Each natural n fixes an independent finite collection of words. The count ranges across its entire losing subtype.",
+      "scope_and_credit": "Hetyei defines κₙ as the rank-n kernel count in Theorem 6.2, page 16. Equation (16) later defines the shifted numbers Kₙ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff includes rank 12 and excludes rank 11. On the quantified range the Lean natural subtraction is the ordinary predecessor.",
+      "clause": "universal-strict-cutoff",
+      "conclusion": "The strict comparison is n times the rank-(n − 1) count greater than the rank-n count, with the same direction as Conjecture 6.10.",
+      "definitions": "The left-hand term multiplies n by the kernel count at its predecessor. The right-hand term is the kernel count at the current rank.",
+      "dependencies": "The direct count formulation uses the definitions in Target and Mathlib. Equations (16), (22) and (23) enter only the source discussion.",
+      "hypotheses": "The proposition assumes only 12 ≤ n after fixing the flat game rules. The inequality applies to both parities and includes n = 12.",
+      "nonvacuity": "The rank 12 satisfies the lower bound and determines a genuine initial inequality between counts of finite word types.",
+      "quantifiers": "The universal natural binder and inclusive lower bound cover exactly the integers n ≥ 12 stated in the manuscript.",
+      "scope_and_credit": "The universal claim is Hetyei’s §6 Conjecture 6.10, page 19. The later written proof and sharpness at rank 11 are credited to the TrureTuring issue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fee3011f85b38da5d86b204a999afad650a067a34e9afe24673b0f3a44f6127d",
+  "repository": "lean4human/L4H-20261210-084918-CE61-HetyeiFlatBernoulliConjecture610",
+  "reviewer_operation": "site-review-KrKJ4dncbtoPxPTdc-pK4FOAqzpxoc2JK0Hk4n5fNAw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text accounts for the positions and legal moves from Hetyei §6, page 16, the definition of a kernel position under normal play from §1.1, page 2, and the rankwise count and full inequality in Theorem 6.2 and Conjecture 6.10. Each paper position i and digit is represented one lower in Lean. The legal successors and the kernel predicate agree by the resulting index correspondence and induction on rank. The word domain is finite, so its losing subtype gives κₙ. The universal binder begins at rank twelve and preserves the strict direction. Equation (16) gives the equivalent K-indexed comparison starting at eleven. For that indexed comparison Equation (22) implies a negative signed integral, while Equation (23) in v1 prints a positive sign. The frozen target follows the explicit Conjecture 6.10 comparison. Hetyei’s authorship and the later TrureTuring written proof have separate citations.",
+  "source_digest": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A position of rank $n\\ge 0$ is a word $u_1\\cdots u_n$ of integers with $1\\le u_i\\le i$ for every $1\\le i\\le n$.",
+      "id": "ranked-words",
+      "lean_fragment": "private abbrev FlatBernoulliWord (n : ℕ) := (i : Fin n) → Fin (i.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal move cuts the word to its prefix of length $m$ with $1\\le m<n$",
+      "id": "positive-proper-prefix",
+      "lean_fragment": "∀ m : Fin n, 0 < m.val →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $u_{m+1}<u_j$ for every $m+1<j\\le n$.",
+      "id": "strict-suffix-comparison",
+      "lean_fragment": "(∀ j : Fin n, m.val < j.val → (u m).val < (u j).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The player with no legal move loses.",
+      "id": "normal-play-kernel",
+      "lean_fragment": "¬ flatBernoulliKernel m.val (fun i => u ⟨i.val, i.isLt.trans m.isLt⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\kappa_n$ count the kernel positions of rank $n$ in the flat Bernoulli game, where a kernel position is losing for the player to move.",
+      "id": "rankwise-kernel-count",
+      "lean_fragment": "Nat.card {u : FlatBernoulliWord n // flatBernoulliKernel n u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every integer $n\\ge 12$ satisfies\n$$\nn\\kappa_{n-1}>\\kappa_n.\n$$",
+      "id": "universal-strict-cutoff",
+      "lean_fragment": "∀ n : ℕ, 12 ≤ n → n * flatBernoulliKernelCount (n - 1) > flatBernoulliKernelCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target defines legal cuts and losing positions directly on the finite word spaces and expresses the strict comparison at every rank from twelve. A formal proof would connect these game counts to an argument valid across the entire range.",
+      "credit": "Gábor Hetyei stated the conjecture in §6 of arXiv:0912.0573v1, published as a preprint on 3 December 2009. TrureTuring issue #37427 records the later written proof and the strict reversal at rank eleven.",
+      "motivation": "In the flat Bernoulli game every rank-n word with n ≥ 2 can drop its final letter. Each losing prefix of length n − 1 has exactly n extensions. Hetyei asks when the number of words that win by this single cut exceeds the number of losing words of the same rank.",
+      "statement": "Let $\\kappa_n$ count the kernel positions of rank $n$ in the flat Bernoulli game, where a kernel position is losing for the player to move. Prove that every integer $n\\ge 12$ satisfies\n$$\nn\\kappa_{n-1}>\\kappa_n.\n$$",
+      "title": "Hetyei’s Conjecture 6.10 on the Flat Bernoulli Game"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标直接在有限字空间上定义合法截断、递归败局及其计数，并刻画从秩十二起每一秩的严格不等式。形式化证明需要把游戏计数接到覆盖全部目标秩的论证。",
+      "credit": "Gábor Hetyei 在 2009 年 12 月 3 日发布的 arXiv:0912.0573v1 第 6 节提出猜想。TrureTuring 问题 #37427 登记了后续的书面证明及秩十一处的严格反向不等式。",
+      "motivation": "平坦伯努利游戏中，秩至少为二的每个局面都能删去末字。每个秩为 n−1 的败局有 n 个末字扩展。Hetyei 比较能靠这一步制胜的秩 n 局面数与同秩败局数。",
+      "statement": "设 $\\kappa_n$ 为平坦伯努利游戏中秩为 $n$ 的核局面数。核局面是轮到行动的一方必败的局面。证明对每个整数 $n\\ge 12$ 都有\n$$\nn\\kappa_{n-1}>\\kappa_n.\n$$",
+      "title": "Hetyei 关于平坦伯努利游戏的猜想 6.10"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084918-CE61-HetyeiFlatBernoulliConjecture610",
+  "review_scope": {
+    "boundary_cases": "Rank zero is allowed as a terminal position, and cuts to rank zero are excluded. A last-letter cut at rank at least two has no suffix comparisons. The target includes rank twelve.",
+    "correspondence": {
+      "conclusion": "The target compares the rank-n kernel count with n times the rank-(n − 1) kernel count, with the latter strictly larger.",
+      "correspondence": "The word and digit shifts give matching finite sets. The moves correspond under the same shift, and induction on rank identifies the kernel subtypes.",
+      "definitions": "Section 6, page 16 gives the finite word positions and legal cuts. Section 1.1, page 2 characterizes kernel positions as losing under normal play.",
+      "hypotheses": "All target ranks satisfy n ≥ 12. The game permits precisely positive proper prefix cuts whose first removed digit is smaller than every later digit.",
+      "reviewer": "site-review-KrKJ4dncbtoPxPTdc-pK4FOAqzpxoc2JK0Hk4n5fNAw",
+      "scope": "The formal claim covers the complete game inequality from Conjecture 6.10. The rank-11 reversal and least-cutoff claim belong to the later written proof.",
+      "source_statement": "Hetyei §6, Conjecture 6.10 on page 19 asks for n times the rank-(n − 1) kernel count to exceed the rank-n kernel count for all n ≥ 12."
+    },
+    "dependencies": "Target imports Mathlib. The kernel predicate recurses on strictly smaller ranks. The source’s coefficient identities and later analysis are recorded as mathematical context.",
+    "domains": "Ranks are naturals, and the source’s integers at least twelve form the same range. Fin n and the dependent Fin digit values represent the exact paper words.",
+    "nonvacuity": "Every rank has the word whose paper digits are all 1, and each rank at least two admits the last-letter cut. Rank twelve satisfies the target premise.",
+    "preparer": "site-publication-1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
+    "reviewer": "site-review-KrKJ4dncbtoPxPTdc-pK4FOAqzpxoc2JK0Hk4n5fNAw",
+    "source_sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf",
+    "target_digest": "2094f05826a63dc1d1bd982684743b69cae9e979bbf8d8fd4045b44533c30695"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gábor Hetyei"
+    ],
+    "locator": "arXiv:0912.0573v1, §6, Conjecture 6.10, printed and PDF p. 19. Game rules on p. 16 and kernel-position counts in Theorem 6.2, p. 16.",
+    "path": "README.md",
+    "prior_credit": "Gábor Hetyei stated Conjecture 6.10. TrureTuring issue #37427 records a written proof of the inequality at every rank from 12 and the strict reverse inequality at rank 11.",
+    "revision": "1dbd3363e92f1e4dd6166a505c84c7d1399e0fb4",
+    "sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf"
+  },
+  "source_digest": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf",
+  "sources": {
+    "README.md": {
+      "sha256": "d75f9446aeaac2a5eda08f51289049ee76d22d46ee797447383c6f2773996cdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Index `i` represents position `i + 1`. Each digit is stored one below its paper value. -/\nprivate abbrev FlatBernoulliWord (n : ℕ) := (i : Fin n) → Fin (i.val + 1)\n\n/-- A losing word has no legal move to a losing prefix. -/\nprivate def flatBernoulliKernel (n : ℕ) (u : FlatBernoulliWord n) : Prop :=\n  ∀ m : Fin n, 0 < m.val →\n    (∀ j : Fin n, m.val < j.val → (u m).val < (u j).val) →\n    ¬ flatBernoulliKernel m.val (fun i => u ⟨i.val, i.isLt.trans m.isLt⟩)\ntermination_by n\ndecreasing_by exact m.isLt\n\nprivate noncomputable def flatBernoulliKernelCount (n : ℕ) : ℕ :=\n  Nat.card {u : FlatBernoulliWord n // flatBernoulliKernel n u}\n\n/-- Hetyei's Conjecture 6.10 for every rank at least twelve. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n → n * flatBernoulliKernelCount (n - 1) > flatBernoulliKernelCount n\n",
+    "state": "preparing",
+    "target_digest": "2094f05826a63dc1d1bd982684743b69cae9e979bbf8d8fd4045b44533c30695"
+  },
+  "target_id": "proposition"
+}
